@@ -31,7 +31,7 @@ Bilingual: English at the root (unprefixed), French under `/fr/`. Three publishe
 | Build CSS | PostCSS + autoprefixer | Tailwind compilation |
 | Types | TypeScript strict (`astro/tsconfigs/strict`) | Schema validation, editor safety |
 
-Scripts: `npm run dev` / `build` / `preview`. (`check` is added in the tooling phase.)
+Scripts: `npm run dev` / `build` / `preview` / `check` (`astro check`).
 
 ## 3. Routing
 
@@ -46,6 +46,10 @@ src/pages/work/[slug].astro      → /work/<semanticSlug>    (passes lang="en")
 src/pages/fr/index.astro         → /fr
 src/pages/fr/about.astro         → /fr/about
 src/pages/fr/work/[slug].astro   → /fr/work/<semanticSlug> (passes lang="fr"; only projects with an fr: block)
+src/pages/workflow.astro         → /workflow
+src/pages/fr/workflow.astro      → /fr/workflow
+src/pages/workshop.astro         → /workshop  (noindex, not in the sitemap)
+src/pages/fr/atelier.astro       → /fr/atelier (noindex, not in the sitemap)
 ```
 
 ### Why a real file per locale
@@ -145,10 +149,9 @@ src/layouts/    → actual page composition (markup lives here).
                   HomeLayout  → home body (takes lang).
                   AboutLayout → about/CV body (takes lang).
                   ProjectLayout → case-study template (takes project + lang), self-wraps in
-                                  BaseLayout. Large: the Diagnosis/Conception/Results section
-                                  block and the clickable-image block each repeat ~8×; the
-                                  fullscreen image modal is an inline script. Extraction into
-                                  ProjectSection / ProjectFigure components is planned.
+                                  BaseLayout. Large: the section and clickable-image blocks
+                                  go through ProjectSection / ProjectFigure; the fullscreen
+                                  image modal is an inline script.
 src/components/  → shared UI atoms (Container, Button, ArrowButton, Navbar, Footer,
                   ProjectCard, ProjectCarousel, Cloud, …). Check importers before editing.
 src/data/       → home/about content, one file per locale.
