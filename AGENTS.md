@@ -20,7 +20,7 @@ Les règles du projet (contenu, tokens, i18n, textes de l'auteur) restent dans `
    .\scripts\agent.ps1 opencode <tache> --prompt $p
    ```
    Le `'@` de fermeture doit être seul en début de ligne. Ne jamais mettre le prompt entre apostrophes simples.
-4. Le principal (Claude Code) commence par lire `BACKLOG.md`, lister les branches `agent/*` et les fichiers `docs/handoffs/` non relus, puis présenter chaque travail comme « fait par X, non relu » avant toute fusion. Il signale les fichiers touchés par plusieurs branches.
+4. Le principal (Claude Code) commence par lancer `node tools/notion-ref.js backlog-list`, lister les branches `agent/*` et les fichiers `docs/handoffs/` non relus, puis présenter chaque travail comme « fait par X, non relu » avant toute fusion. Il signale les fichiers touchés par plusieurs branches.
 
 ## Interdits communs (tous les agents)
 
@@ -35,7 +35,7 @@ Certains agents envoient le code qu'ils lisent à un fournisseur de modèle exte
 
 ## État partagé réservé au principal
 
-`BACKLOG.md`, `CHANGELOG.md`, `CLAUDE.md`, `AGENTS.md`, `opencode.json`, `.claude/`, `scripts/`.
+`CHANGELOG.md`, `CLAUDE.md`, `AGENTS.md`, `opencode.json`, `.claude/`, `scripts/`.
 Un secondaire écrit uniquement ses fichiers de tâche et `docs/handoffs/<tache>.md`.
 
 ## Avant de déclarer « terminé »
@@ -45,10 +45,10 @@ Un secondaire écrit uniquement ses fichiers de tâche et `docs/handoffs/<tache>
 3. Aucune clé, aucun contenu `.env`, aucun texte d'auteur modifié.
 4. Fiche `docs/handoffs/<tache>.md` remplie (gabarit : `docs/handoffs/_TEMPLATE.md`).
 
-## Backlog et journal
+## Backlog
 
-Toute création, modification, changement de statut ou assignation d'une tâche du backlog ajoute une ligne à `docs/BACKLOG_LOG.md`. On n'efface jamais une tâche : on la passe en « Écarté ». Seul le principal modifie `BACKLOG.md`; un secondaire propose dans sa fiche de passation.
+Source : `docs/BACKLOG.md`. Tous les agents peuvent y écrire ; les règles « Plusieurs agents » (inbox, branche en description, merge commit) y sont écrites, pas recopiées ici. `docs/BACKLOG_LOG.md` est gelé (3 lignes, lecture seule) : l'historique git du backlog le remplace. Fin de tâche : skill `done`.
 
 ## Attribution
 
-Pas de signature IA dans les commits ni les PR (`.claude/settings.json`). L'auteur d'un travail se voit au nom de la branche (`agent/<outil>-<tache>`) et à la fiche de passation.
+Pas de signature IA dans les commits ni les PR : règle et hook `commit-msg` dans `CLAUDE.md` et `.githooks/`. Ne jamais contourner le hook (`--no-verify`). L'auteur d'un travail se voit au nom de la branche (`agent/<outil>-<tache>`) et à la fiche de passation.

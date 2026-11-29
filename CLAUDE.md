@@ -13,11 +13,13 @@ Pushed to `main` → GitHub Actions → GitHub Pages. Hostinger is registrar + e
 (`/fr/work/900care`). Native Astro `i18n` (`defaultLocale: 'en'`, `prefixDefaultLocale: false`).
 
 Published case studies: 900.care, Caisse des Dépôts, Batchcooking. Draft: biomimicry
-(`isDraft: true` — its `/images/biomimicry/*` don't exist yet, don't publish).
+(`isDraft: true` — its `/images/biomimicry/*` paths don't exist; the images sit under
+`public/images/workshop/biomimetisme/`. Don't publish).
 
 ## Session start
 
-1. Read **`BACKLOG.md`** — the single list of what's open / what's next. Small on purpose.
+1. Run `node tools/notion-ref.js backlog-list` — the compact list of what's open / what's next
+   (source: `docs/BACKLOG.md`; multi-agent write rules are in that file).
 2. That's it. Do **not** read `CHANGELOG.md` in full (history, reference only — open one dated
    entry only when you need to know *why* a past change was made).
 3. Deeper architecture rationale → `ARCHITECTURE.md`, on demand.
@@ -26,7 +28,7 @@ Published case studies: 900.care, Caisse des Dépôts, Batchcooking. Draft: biom
 Multi-agent work (Claude Code principal, OpenCode secondary): rules in **`AGENTS.md`**.
 
 Common tasks have a step-by-step skill in `.claude/skills/`: `add-case-study`,
-`translate-content`, `predeploy-check`.
+`translate-content`, `predeploy-check`, `done` (end of task).
 
 ## Layer map — pick the layer before touching code
 
@@ -95,8 +97,9 @@ map). Change a colour once in `tokens.js`, the whole cascade follows.
 - Never reintroduce resolved debt: duplicate redirect sources, a manual sitemap, a Google
   Fonts dependency, `deploy/test` as prod (prod is `main`), a `.htaccess`.
 - Never credit Claude / an AI assistant as author or contributor — commits, PR descriptions,
-  or the site. `.claude/settings.json` enforces empty commit/PR attribution; don't override it
-  or re-add a "Co-Authored-By" / "Generated with" trailer.
+  or the site. Neutral commit messages: no Co-Authored-By or equivalent trailer, no tool or
+  model mention. The `commit-msg` hook refuses; never bypass it. Settings in
+  `.claude/settings.json`.
 
 If a request breaks one of these: stop, name the rule, propose the compliant alternative.
 
@@ -112,7 +115,7 @@ If a request breaks one of these: stop, name the rule, propose the compliant alt
 6. After any change, state what to verify: `npm run build` passes, which route is affected,
    whether a visual check is needed.
 7. After a **major** change (feature, architecture, multi-file refactor, dependency/config
-   change): add a dated entry to `CHANGELOG.md` and update `BACKLOG.md`. Skip for trivial
+   change): add a dated entry to `CHANGELOG.md` and update `docs/BACKLOG.md`. Skip for trivial
    edits (typos, one-liners, comment-only).
 
 ## Output conventions

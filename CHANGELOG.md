@@ -1,12 +1,20 @@
 # CHANGELOG
 
 > **Reference only. Do not read this file in full.** Open a single dated entry when you need
-> to know *why* a specific past change was made. What's *next* lives in `BACKLOG.md`.
+> to know *why* a specific past change was made. What's *next* lives in `docs/BACKLOG.md`.
 
 Format: `## YYYY-MM-DD — title` + short bullets (`file/area — action — reason`).
 Older entries are archived under `docs/archive/` once a month is closed.
 
 ---
+
+## 2026-11-29 — Mise en place du suivi (backlog à identifiants) et de l'anti-signature
+
+- `docs/BACKLOG.md` (nouveau), `tools/`, `.githooks/`, skill `done` — kit backlog v3 : 27 tâches B-001 à B-027, 7 epics, jalons S1, S2, Hors. `BACKLOG.md` racine devient un renvoi. Priorités et jalons : prop., à valider.
+- Couverture de l'ancien `BACKLOG.md` (27 puces) : 25 deviennent des tâches (B-001 à B-014, B-016 à B-018, B-020 à B-027). Écartée, périmée : « CV FR : fichier non fourni » (le PDF existe, suivi depuis `9083cfb`). Règle permanente, non tâche : data TS non migrées en YAML (déjà dans CADRAGE.md, hors périmètre). Ajoutées depuis CADRAGE.md : B-015 (publier Workflow), B-019 (publier biomimicry).
+- `docs/BACKLOG_LOG.md` gelé ; `AGENTS.md`, `CLAUDE.md` — pointent le nouveau suivi, règles git non recopiées.
+- Anti-signature (kit v1) : `.githooks/commit-msg`, `tools/audit-attribution.js`, `deny` fusionnés dans `.claude/settings.json`. Actif après `git config core.hooksPath .githooks` (action du propriétaire).
+- `ARCHITECTURE.md` §2, §3, §7 et `CLAUDE.md` (chemin biomimicry) — 4 phrases périmées corrigées.
 
 ## 2026-11-25 — 900.care: showcase d'écrans UI dans la page projet
 
